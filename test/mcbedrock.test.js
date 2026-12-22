@@ -19,9 +19,10 @@ describe('mcbedrock', function () {
 
 describe('bedrock hashed runtime ids', function () {
   const VERSION = '1.21.70'
-  const DIAMOND_ID = 192
+  // The hash is the game's own, of the block's name and states. Where the block stands in minecraft-data's lists isn't,
+  // and moves as the data is made again, so that is read from the data.
   const DIAMOND_HASH = 1460042000
-  const DIAMOND_INDEX = 1276
+  const { id: DIAMOND_ID, defaultState: DIAMOND_INDEX } = require('minecraft-data')(`bedrock_${VERSION}`).blocksByName.diamond_block
 
   function setup () {
     const registry = require('prismarine-registry')(`bedrock_${VERSION}`)
